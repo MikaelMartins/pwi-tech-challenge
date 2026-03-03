@@ -7,7 +7,6 @@ export function useTasks() {
 
   useEffect(() => {
     loadTasks().then(data => {
-      // make sure older tasks without completed field still work
       const normalized = data.map(t => ({ ...t, completed: t.completed ?? false }));
       setTasks(normalized);
     });
